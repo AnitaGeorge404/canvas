@@ -1,5 +1,5 @@
 // Writes the wall into the README between two markers.
-import { COLS, ROWS, TILE_W, TILE_H, PALETTE, slug } from './tiles.js';
+import { COLS, ROWS, PALETTE, slug } from './tiles.js';
 
 export const START = '<!-- canvas:start -->';
 export const END = '<!-- canvas:end -->';
@@ -16,7 +16,8 @@ export function renderBlock(state, { owner, repo, dir }) {
       const src = `${dir}/tiles/${painted ? hexToName[painted.c] : 'empty'}.svg`;
       const title = painted ? `${cell} · ${painted.c} by @${painted.by}` : `${cell} · click to paint`;
       const href = `https://github.com/${owner}/${repo}/issues/new?template=paint.yml&title=${encodeURIComponent(`🎨 Paint ${cell}`)}&cell=${cell}`;
-      return `<a href="${href}"><img src="${src}" width="${TILE_W}" height="${TILE_H}" alt="${cell}" title="${title}"></a>`;
+      // Percentage width keeps all 20 columns on one line at any screen size.
+      return `<a href="${href}"><img src="${src}" width="4.9%" alt="${cell}" title="${title}"></a>`;
     }).join('');
     rows.push(row);
   }
