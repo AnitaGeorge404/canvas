@@ -114,7 +114,7 @@ async function main() {
     }
     const msg = req.colour === ERASE
       ? `🧽 Erased **${req.cell}**. Thanks, @${by}.`
-      : `🎨 Painted **${req.cell}** in **${req.colour}**. Thanks, @${by}!\n\nIt's on [the wall](https://github.com/${owner}) now (refresh if it isn't showing yet). You're one of ${Object.keys(res.state.painters).length} people who've painted here.`;
+      : `🎨 Painted **${req.cell}** in **${req.colour}**. Thanks, @${by}!\n\nIt's on [the wall](https://github.com/${owner}) now (refresh if it isn't showing yet). ${Object.keys(res.state.painters).length === 1 ? "You're the very first person to paint here. 🥇" : `You're one of ${Object.keys(res.state.painters).length} people who've painted here.`}`;
     await gh.comment(owner, repo, issue.number, msg);
     await gh.close(owner, repo, issue.number);
     return console.log(`Painted ${req.cell} ${req.colour} for ${by}`);
