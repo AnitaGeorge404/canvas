@@ -1,0 +1,32 @@
+name: Canvas
+description: A pixel wall on your GitHub profile that visitors paint through issues.
+author: AnitaGeorge404
+branding:
+  icon: edit-3
+  color: red
+
+inputs:
+  github_token:
+    description: Token with contents and issues write access.
+    default: ${{ github.token }}
+  readme:
+    description: README file the wall is drawn into.
+    default: README.md
+  dir:
+    description: Folder for tiles and state.
+    default: canvas
+  cooldown:
+    description: Seconds a visitor waits between pixels.
+    default: '60'
+
+runs:
+  using: composite
+  steps:
+    - name: Paint
+      shell: bash
+      run: node "${{ github.action_path }}/src/index.js"
+      env:
+        GITHUB_TOKEN: ${{ inputs.github_token }}
+        CANVAS_README: ${{ inputs.readme }}
+        CANVAS_DIR: ${{ inputs.dir }}
+        CANVAS_COOLDOWN: ${{ inputs.cooldown }}

@@ -1,0 +1,10 @@
+{
+  "name": "canvas",
+  "version": "1.0.0",
+  "description": "A pixel wall on your GitHub profile that visitors paint.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "preview": "node src/index.js --preview preview" }
+}
